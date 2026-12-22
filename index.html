@@ -37,7 +37,7 @@ const SUPABASE_KEY='sb_publishable_MWX2TtioqU1AsqRVy3oSkg_7W0aho1Y';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,cloudReady=false,cloudTimer=null;
 const KEY='run_wellness_v1';let db={profile:null,food:[],activities:[],water:{},checkins:{},goals:[],photos:[],watch:[]};let scanner=null,stream=null;
-const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const $=id=>document.getElementById(id);const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const today=()=>localDate(new Date());const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)db={...db,...v}}catch(e){}render();sb.auth.getSession().then(({data})=>handleSession(data.session))}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));render();if(currentUser&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloud,500)}}
 function setAuthMessage(message){$('authMessage').textContent=message}
@@ -56,7 +56,7 @@ function addWater(){db.water[today()]=(db.water[today()]||0)+1;persist()}
 function saveCheckin(){db.checkins[today()]={energy:$('energy').value,mood:$('mood').value};$('checkinMsg').textContent='Check-in saved.';persist()}
 function addGoal(){let name=$('goalName').value.trim();if(!name)return;db.goals.push({name,days:Number($('goalDays').value),completed:[]});$('goalName').value='';persist()}
 function toggleGoal(i){let g=db.goals[i];g.completed=g.completed||[];let d=today();g.completed=g.completed.includes(d)?g.completed.filter(x=>x!==d):[...g.completed,d];persist()}
-function weekDates(){let now=new Date(),day=(now.getDay()+6)%7,start=new Date(now);start.setDate(now.getDate()-day);return Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d.toISOString().slice(0,10)})}
+function weekDates(){let now=new Date(),day=(now.getDay()+6)%7,start=new Date(now);start.setDate(now.getDate()-day);return Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return localDate(d)})}
 function goalProgress(g){let dates=weekDates(),done=(g.completed||[]).filter(d=>dates.includes(d)).length;return {done,percent:Math.min(100,Math.round(done/Math.max(1,Number(g.days)||1)*100)),today:(g.completed||[]).includes(today())}}
 function removeGoal(i){db.goals.splice(i,1);persist()}
 function saveProfile(){db.profile.name=$('profileName').value.trim()||'My profile';persist();alert('Profile saved.')}
@@ -73,7 +73,6 @@ function useProduct(name){$('foodName').value=name;$('foodType').value='Snack';s
 async function readWatch(){let f=$('watchPhoto').files[0];if(!f)return alert('Choose a watch screenshot first.');if(!window.Tesseract)return alert('Text recognition library did not load.');$('watchStatus').textContent='Reading screenshot…';try{let r=await Tesseract.recognize(f,'eng');$('watchText').value=r.data.text;$('watchStatus').textContent='Text recognized. Review it and tap Save watch summary.'}catch(e){$('watchStatus').textContent='Could not read screenshot: '+e.message}}
 async function readLabel(){let f=$('labelPhoto').files[0];if(!f)return alert('Choose a label photo first.');if(!window.Tesseract){$('ocrStatus').textContent='Text recognition library did not load.';return}$('ocrStatus').textContent='Reading label… keep this page open.';try{let r=await Tesseract.recognize(f,'eng',{logger:m=>{if(m.status)$('ocrStatus').textContent=m.status+' '+Math.round((m.progress||0)*100)+'%'}});$('labelText').value=r.data.text;$('ocrStatus').textContent='Done. Please check the recognized text against the package.'}catch(e){$('ocrStatus').textContent='Could not read the image: '+e.message}}
 function copyLabel(){navigator.clipboard?.writeText($('labelText').value).then(()=>alert('Copied.')).catch(()=>alert('Select and copy the text manually.'))}
-function saveWatch(){let text=$('watchText').value.trim();if(!text)return alert('Enter the workout details you want to save.');db.watch.unshift({text,date:today()});db.activities.unshift({name:'Apple Watch summary',duration:0,feel:'Imported summary',notes:text,date:today()});$('watchStatus').textContent='Summary saved.';persist()}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='run-wellness-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(){let f=$('importFile').files[0];if(!f)return alert('Choose a backup file.');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.profile)throw Error();db={...db,...d};persist();alert('Backup imported.')}catch(e){alert('That file does not look like a Run backup.')}};r.readAsText(f)}
 function clearData(){if(confirm('Delete this device’s Run profile and all saved entries? This cannot be undone.')){localStorage.removeItem(KEY);location.reload()}}
