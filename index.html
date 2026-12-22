@@ -1,84 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>Run — Wellness Tracker</title>
-<style>
-:root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--line:#26364d;--text:#edf4ff;--muted:#9aabc2;--mint:#75e0bd;--blue:#83b8ff;--pink:#f0a6c5;--gold:#f5cf83}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#203b55 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--mint);color:#092019;font-weight:750}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#492a3b;color:#ffd8e8}button:disabled{opacity:.45;cursor:not-allowed}input,textarea,select{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--mint)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}.wrap{max-width:1120px;margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--mint)}.userpill{font-size:12px;color:var(--muted);background:var(--panel);padding:8px 12px;border:1px solid var(--line);border-radius:30px}.hero{padding:25px;border-radius:22px;background:linear-gradient(125deg,#1c3946,#17243a 60%,#252b48);border:1px solid #355264;margin-bottom:18px}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.1;letter-spacing:-1.5px;margin:8px 0}.hero p{color:#c2d1e1;max-width:650px;margin:8px 0 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(160deg,#152237,#111b2b);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}.span12{grid-column:span 12}.card h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.statrow{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:105px;background:#0d1726;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:23px}.stat span{color:var(--muted);font-size:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button{background:transparent;color:var(--muted);border:1px solid var(--line)}.tabs button.active{background:var(--mint);color:#092019;border-color:var(--mint)}.view{display:none}.view.active{display:block}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry b{display:block}.tag{display:inline-block;border:1px solid var(--line);padding:3px 8px;border-radius:20px;color:var(--mint);font-size:11px;margin:4px 4px 0 0}.notice{background:#142b31;border:1px solid #28594e;color:#c5f4e5;border-radius:12px;padding:12px;font-size:13px;margin:10px 0}.warn{background:#302b20;border-color:#5a4b2c;color:#f7e5bb}.hidden{display:none!important}video,canvas,img.preview{width:100%;max-height:300px;object-fit:contain;background:#050a12;border-radius:12px;margin-top:10px}.progress{height:8px;background:#26364d;border-radius:9px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--mint);width:0%}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1220ed;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(12px)}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{max-width:420px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.modalbox h2{margin-top:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.span8,.span6,.span4{grid-column:span 12}.wrap{padding:15px 12px 100px}.hero{padding:20px}.top{margin-bottom:15px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Run">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Run — Wellness Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div class="brand">run<span>.</span></div><div class="userpill" id="userPill">NOT SIGNED IN</div></header>
-<section class="hero"><div class="eyebrow">Your day, your pace</div><h1>Feel good. Move well.</h1><p>A personal space to keep track of meals, movement, sleep, hydration and the little habits that help you feel your best.</p></section>
-<div class="tabs" id="tabs"><button class="active" data-tab="home">Overview</button><button data-tab="food">Food journal</button><button data-tab="move">Workouts</button><button data-tab="scan">Scan & read</button><button data-tab="goals">Goals</button><button data-tab="settings">Profile</button></div>
-<section class="view active" id="home"><div class="grid">
-<div class="card span8"><h2>Today at a glance</h2><div class="statrow"><div class="stat"><b id="mealCount">0</b><span>Meals & snacks</span></div><div class="stat"><b id="moveCount">0</b><span>Activities</span></div><div class="stat"><b id="waterCount">0</b><span>Glasses of water</span></div><div class="stat"><b id="sleepCount">—</b><span>Hours of sleep</span></div></div><p class="muted" id="dailyNote">Every small step counts. Start wherever you are.</p></div>
-<div class="card span4"><h2>Quick add</h2><div class="row"><button onclick="show('food')">＋ Meal</button><button class="secondary" onclick="show('move')">＋ Activity</button></div><div class="row" style="margin-top:9px"><button class="secondary" onclick="addWater()">＋ Water</button><button class="secondary" onclick="show('scan')">▦ Scan</button></div></div>
-<div class="card span6"><h2>Recent food journal</h2><div id="recentFood" class="muted">Nothing logged yet.</div></div>
-<div class="card span6"><h2>Recent movement</h2><div id="recentMove" class="muted">No activities yet.</div></div><div class="card span12"><h2>Weekly movement goals</h2><div id="homeWorkoutGoals" class="muted">Add a flexible goal in the Goals tab.</div><button class="secondary" style="margin-top:10px" onclick="show('goals')">View goals</button></div>
-<div class="card span12"><h2>Daily check-in</h2><div class="two"><div><label>How is your energy?</label><select id="energy"><option>Great</option><option>Good</option><option>Okay</option><option>A little low</option><option>Need a rest</option></select></div><div><label>How are you feeling?</label><select id="mood"><option>Happy</option><option>Calm</option><option>Focused</option><option>Stressed</option><option>Tired</option><option>Other</option></select></div></div><button style="margin-top:12px" onclick="saveCheckin()">Save check-in</button><p class="small" id="checkinMsg"></p></div>
-</div></section>
-<section class="view" id="food"><div class="grid"><div class="card span6"><h2>Log a meal or snack</h2><label>What did you have?</label><input id="foodName" placeholder="e.g. oatmeal with berries"><label>Meal type</label><select id="foodType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Drink</option></select><label>Ingredients or food groups (optional)</label><input id="foodDetails" placeholder="e.g. fruit, grains, protein, vegetables"><label>Notes (optional)</label><textarea id="foodNotes" rows="3" placeholder="Anything you want to remember about this meal…"></textarea><button style="margin-top:12px" onclick="addFood()">Add to journal</button><p class="small">Record meals and ingredients without calorie totals, targets, or food scoring.</p></div><div class="card span6"><h2>Food journal</h2><div id="foodList"></div></div><div class="card span12"><h2>Meal photo notes</h2><p class="muted">Take or choose a meal photo to attach it to your journal. This page can preview the photo, but does not send it to an AI image service.</p><input type="file" id="mealPhoto" accept="image/*" capture="environment"><img id="mealPreview" class="preview hidden"><label>Photo description</label><input id="photoDesc" placeholder="Describe what you see"><button style="margin-top:10px" onclick="savePhotoNote()">Save photo note</button></div></div></section>
-<section class="view" id="move"><div class="grid"><div class="card span6"><h2>Log an activity</h2><label>Activity</label><input id="activityName" placeholder="e.g. soccer practice, walk, cycling"><label>Duration (minutes)</label><input id="activityDuration" type="number" min="1" max="1440" placeholder="30"><label>How did it feel?</label><select id="activityFeel"><option>Fun</option><option>Easy</option><option>Just right</option><option>Challenging</option><option>Taking it easy</option></select><label>Notes</label><textarea id="activityNotes" rows="2" placeholder="Optional notes"></textarea><button style="margin-top:12px" onclick="addActivity()">Save activity</button></div><div class="card span6"><h2>Workout history</h2><div id="moveList"></div></div><div class="card span12"><h2>Apple Watch workout summary</h2><p class="muted">A normal website cannot directly read Apple Watch Health data. You can upload a screenshot/photo of the workout summary, then review the details and enter them below.</p><input type="file" id="watchPhoto" accept="image/*" capture="environment"><img id="watchPreview" class="preview hidden"><button class="secondary" style="margin-top:10px" onclick="readWatch()">Read screenshot text</button><label>Workout details from your watch</label><textarea id="watchText" rows="3" placeholder="e.g. Outdoor walk · 32 minutes · average heart rate…"></textarea><button style="margin-top:10px" onclick="saveWatch()">Save watch summary</button><p class="small" id="watchStatus"></p></div></div></section>
-<section class="view" id="scan"><div class="grid"><div class="card span6"><h2>Barcode scanner</h2><p class="muted">Scan a packaged food barcode to look up its product information.</p><div class="row"><button onclick="startScanner()">Start camera</button><button class="secondary" onclick="stopScanner()">Stop</button></div><video id="scannerVideo" playsinline class="hidden"></video><p id="scanStatus" class="small">Camera permission is requested only when you press Start.</p><label>Or enter barcode number</label><input id="barcodeInput" inputmode="numeric" placeholder="Barcode digits"><button class="secondary" style="margin-top:9px" onclick="lookupBarcode()">Look up product</button><div id="productResult"></div></div><div class="card span6"><h2>Nutrition label reader</h2><p class="muted">Take a clear photo of the package's nutrition label. Text recognition runs in your browser; review it because OCR can make mistakes.</p><input type="file" id="labelPhoto" accept="image/*" capture="environment"><img id="labelPreview" class="preview hidden"><button style="margin-top:10px" onclick="readLabel()">Read label text</button><p class="small" id="ocrStatus"></p><textarea id="labelText" rows="8" placeholder="Recognized nutrition label text appears here."></textarea><button class="secondary" style="margin-top:9px" onclick="copyLabel()">Copy label text</button></div></div></section>
 
-<section class="view" id="goals"><div class="grid"><div class="card span6"><h2>Personal goals</h2><p class="muted">Choose supportive habits, not weight or calorie targets.</p><label>Habit to work on</label><input id="goalName" placeholder="e.g. take a screen break outside"><label>How often? (days per week)</label><select id="goalDays"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><button style="margin-top:12px" onclick="addGoal()">Add habit goal</button></div><div class="card span6"><h2>Your habits</h2><div id="goalList"></div></div><div class="card span6"><h2>Workout goals</h2><p class="muted">Set a flexible weekly goal for a type of movement you enjoy. Rest days count as part of a healthy routine.</p><label>Activity or skill</label><input id="workoutGoalName" placeholder="e.g. walks, swimming, basketball practice"><label>Days per week (flexible)</label><select id="workoutGoalDays"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><button style="margin-top:12px" onclick="addWorkoutGoal()">Add workout goal</button><div id="workoutGoalList"></div></div><div class="card span12"><h2>Gentle reminders</h2><div class="row"><label style="margin:0"><input type="checkbox" id="remindWater" style="width:auto"> Water check-in</label><label style="margin:0"><input type="checkbox" id="remindStretch" style="width:auto"> Stretch / movement break</label><label style="margin:0"><input type="checkbox" id="remindRest" style="width:auto"> Rest and sleep routine</label></div><p class="small">Reminders are saved as preferences; this static website does not send background notifications.</p></div></div></section>
-<section class="view" id="settings"><div class="grid"><div class="card span6"><h2>Your profile</h2><label>Display name</label><input id="profileName" placeholder="Name"><label>Six-digit profile ID</label><input id="profileId" readonly><p class="small">Your ID identifies this local profile. It is not a password and should not be used by itself to protect private information.</p><button onclick="saveProfile()">Save profile</button> <button class="secondary" onclick="signOut()">Sign out</button><p class="small" id="syncMessage">Cloud sync is ready when you sign in.</p></div><div class="card span6"><h2>Move your data to another device</h2><p class="muted">Your journal syncs to your Run account when you are signed in. Export a backup for safekeeping, or import a backup to merge it into your account.</p><button onclick="exportData()">Export my data</button><label>Import backup file</label><input type="file" id="importFile" accept="application/json"><button class="secondary" style="margin-top:10px" onclick="importData()">Import backup</button></div><div class="card span12"><div class="notice warn">Privacy note: when signed in, your entries sync to your private Run account and are also cached in this browser. Clearing this device's local copy does not delete your cloud backup. Avoid entering sensitive medical information. Your six-digit profile ID is not a password.</div><button class="danger" onclick="clearData()">Sign out &amp; clear this device</button></div></div></section>
-</div><div class="bottom">RUN · Wellness is not a score. Rest, eat regularly, and move in ways you enjoy.</div>
-<div class="modal" id="welcome"><div class="modalbox"><div class="brand">run<span>.</span></div><h2>Welcome to Run</h2><p class="muted">Sign in to sync your journal, goals and workouts across devices.</p><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"><label>Display name (for new accounts)</label><input id="newName" placeholder="Your name"><div class="two" style="margin-top:14px"><button onclick="signUp()">Create account</button><button class="secondary" onclick="signIn()">Sign in</button></div><p class="small" id="authMessage">Use the same email and password on your other devices.</p><p class="small">Your entries are private to your account. Don't use someone else's login.</p></div></div>
-<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<div id="auth" class="auth hidden">
+  <div class="card authbox">
+    <div class="brand">run<span>.</span></div>
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="muted">Your meals, movement and habits, synced across your devices.</p>
+    <form id="authForm" novalidate>
+      <div id="nameRow" class="hidden"><label for="authName">Display name</label><input id="authName" autocomplete="name" maxlength="80"></div>
+      <div id="emailRow"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email"></div>
+      <div id="passRow"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+      <button type="submit" id="authSubmit" class="wide">Sign in</button>
+    </form>
+    <p class="small" id="authMessage" role="status"></p>
+    <div class="links">
+      <button class="link" data-action="auth-mode" data-mode="up" id="toUp">Create an account</button>
+      <button class="link" data-action="auth-mode" data-mode="in" id="toIn">I have an account</button>
+      <button class="link" data-action="auth-mode" data-mode="forgot" id="toForgot">Forgot password?</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand">run<span>.</span></div>
+    <button class="pill" id="syncPill" data-action="sync-now" title="Sync now">…</button>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="home"><i>◉</i>Today</button>
+    <button data-tab="food"><i>🍽</i>Food</button>
+    <button data-tab="move"><i>👟</i>Move</button>
+    <button data-tab="goals"><i>✓</i>Goals</button>
+    <button data-tab="scan"><i>▦</i>Scan</button>
+    <button data-tab="settings"><i>☺</i>Profile</button>
+  </nav>
+
+  <main>
+  <section class="view" id="home">
+    <div class="hero"><div class="eyebrow" id="todayLabel"></div><h1 id="greeting">Feel good. Move well.</h1><p id="dailyNote"></p></div>
+    <div id="reminders"></div>
+    <div class="grid">
+      <div class="card span4"><h2>Water</h2><div class="water"><button class="secondary round" data-action="water" data-n="-1" aria-label="Remove a glass">−</button><div><b id="waterCount">0</b><span class="small">glasses today</span></div><button class="round" data-action="water" data-n="1" aria-label="Add a glass">＋</button></div></div>
+      <div class="card span8"><h2>Quick add</h2><div class="quick"><button data-action="go" data-tab="food" data-focus="foodName">＋ Meal</button><button class="secondary" data-action="go" data-tab="move" data-focus="actName">＋ Activity</button><button class="secondary" data-action="go" data-tab="scan">▦ Scan</button><button class="secondary" data-action="go" data-tab="goals" data-focus="goalName">＋ Goal</button></div></div>
+      <div class="card span6"><h2>Daily check-in</h2>
+        <form id="checkinForm">
+          <div class="two"><div><label for="energy">Energy</label><select id="energy"><option value="">Choose…</option><option>Great</option><option>Good</option><option>Okay</option><option>A little low</option><option>Need a rest</option></select></div>
+          <div><label for="mood">Mood</label><select id="mood"><option value="">Choose…</option><option>Happy</option><option>Calm</option><option>Focused</option><option>Stressed</option><option>Tired</option><option>Other</option></select></div></div>
+          <label for="sleep">Hours of sleep (optional)</label><input id="sleep" type="number" inputmode="decimal" min="0" max="24" step="0.5">
+          <label for="checkNote">Note (optional)</label><input id="checkNote" maxlength="500">
+          <button type="submit">Save check-in</button>
+        </form>
+      </div>
+      <div class="card span6"><h2>Today's habits</h2><div id="todayGoals"></div></div>
+      <div class="card span6"><h2>Today's food</h2><div id="todayFood"></div></div>
+      <div class="card span6"><h2>Today's movement</h2><div id="todayMove"></div></div>
+      <div class="card span12"><div class="head"><h2>Weekly summary</h2><div class="weeknav"><button class="secondary small-btn" data-action="week" data-n="-1" aria-label="Previous week">‹</button><span id="weekLabel" class="small"></span><button class="secondary small-btn" data-action="week" data-n="1" aria-label="Next week">›</button></div></div><div id="summary"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="food">
+    <div class="grid">
+      <div class="card span5"><h2 id="foodFormTitle">Add to your journal</h2>
+        <form id="foodForm">
+          <label for="foodName">What did you have?</label><input id="foodName" maxlength="200" placeholder="e.g. oatmeal with berries">
+          <div class="two"><div><label for="foodType">Meal</label><select id="foodType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Drink</option><option>Other</option></select></div><div><label for="foodDate">Date</label><input id="foodDate" type="date"></div></div>
+          <label for="foodDetails">Description or ingredients (optional)</label><textarea id="foodDetails" rows="2"></textarea>
+          <label for="foodNotes">Personal notes (optional)</label><textarea id="foodNotes" rows="2"></textarea>
+          <label for="foodPhoto">Photo (optional)</label><input id="foodPhoto" type="file" accept="image/*">
+          <img id="foodPreview" class="preview hidden" alt="Selected meal photo">
+          <button type="button" class="link hidden" id="photoRemove" data-action="photo-remove">Remove photo</button>
+          <div id="foodNutrition"></div>
+          <div class="row"><button type="submit" id="foodSubmit">Add to journal</button><button type="button" class="secondary hidden" id="foodCancel" data-action="food-cancel">Cancel</button></div>
+        </form>
+      </div>
+      <div class="card span7"><h2>Food history</h2>
+        <div class="two"><input id="foodSearch" type="search" placeholder="Search meals and notes" aria-label="Search food"><select id="foodFilter" aria-label="Filter by meal"><option value="">All meals</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Drink</option><option>Other</option></select></div>
+        <div id="foodList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="move">
+    <div class="grid">
+      <div class="card span5"><h2 id="actFormTitle">Log an activity</h2>
+        <form id="actForm">
+          <label for="actName">Activity</label><input id="actName" maxlength="200" placeholder="e.g. walk, dance, soccer practice">
+          <div class="two"><div><label for="actDuration">Minutes</label><input id="actDuration" type="number" inputmode="numeric" min="1" max="1440"></div><div><label for="actDate">Date</label><input id="actDate" type="date"></div></div>
+          <label for="actFeel">How did it feel?</label><select id="actFeel"><option>Fun</option><option>Easy</option><option>Just right</option><option>Challenging</option><option>Taking it easy</option><option>Tiring</option></select>
+          <label for="actNotes">Notes (optional)</label><textarea id="actNotes" rows="3"></textarea>
+          <div class="row"><button type="submit" id="actSubmit">Save activity</button><button type="button" class="secondary hidden" id="actCancel" data-action="act-cancel">Cancel</button></div>
+        </form>
+        <hr>
+        <h2>Apple Watch screenshot</h2>
+        <p class="small">Choose a workout summary screenshot. The text is read on your device and fills in the form above for you to check. The screenshot is not uploaded.</p>
+        <input id="watchPhoto" type="file" accept="image/*" aria-label="Watch screenshot">
+        <img id="watchPreview" class="preview hidden" alt="Watch screenshot">
+        <button class="secondary" data-action="read-watch">Read screenshot</button>
+        <p class="small" id="watchStatus" role="status"></p>
+      </div>
+      <div class="card span7"><h2>Workout history</h2><input id="actSearch" type="search" placeholder="Search activities and notes" aria-label="Search activities"><div id="actList"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="goals">
+    <div class="grid">
+      <div class="card span6"><h2 id="goalFormTitle">New habit goal</h2>
+        <form id="goalForm">
+          <label for="goalName">Habit</label><input id="goalName" maxlength="200" placeholder="e.g. read before bed">
+          <label for="goalDays">Days per week</label><select id="goalDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+          <div class="row"><button type="submit" id="goalSubmit">Add habit</button><button type="button" class="secondary hidden" id="goalCancel" data-action="goal-cancel">Cancel</button></div>
+        </form>
+        <div id="goalList"></div>
+      </div>
+      <div class="card span6"><h2 id="wgFormTitle">New workout goal</h2>
+        <form id="wgForm">
+          <label for="wgName">Activity</label><input id="wgName" maxlength="200" placeholder="e.g. walk, swim">
+          <div class="two"><div><label for="wgKind">Weekly target</label><select id="wgKind"><option value="days">Days per week</option><option value="minutes">Minutes per week</option></select></div>
+          <div id="wgDaysRow"><label for="wgDays">Days</label><select id="wgDays"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+          <div id="wgMinutesRow" class="hidden"><label for="wgMinutes">Minutes (up to 600)</label><input id="wgMinutes" type="number" inputmode="numeric" min="10" max="600" value="90"></div></div>
+          <div class="row"><button type="submit" id="wgSubmit">Add workout goal</button><button type="button" class="secondary hidden" id="wgCancel" data-action="wg-cancel">Cancel</button></div>
+        </form>
+        <p class="small">Logged activities with a matching name count automatically. Rest days are part of the plan.</p>
+        <div id="wgList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="scan">
+    <div class="grid">
+      <div class="card span6"><h2>Barcode</h2>
+        <div class="row"><button data-action="scan-start">Start camera</button><button class="secondary" data-action="scan-stop">Stop</button></div>
+        <video id="scanVideo" class="hidden" playsinline muted></video>
+        <label for="barcodePhoto">Or choose a photo of the barcode</label><input id="barcodePhoto" type="file" accept="image/*">
+        <form id="barcodeForm"><label for="barcode">Or type the number</label><div class="row"><input id="barcode" inputmode="numeric" maxlength="14"><button type="submit" class="secondary fit">Look up</button></div></form>
+        <p class="small" id="scanStatus" role="status">Product data comes from Open Food Facts, a free community database. Check it against the package.</p>
+        <div id="productResult"></div>
+      </div>
+      <div class="card span6"><h2>Nutrition label reader</h2>
+        <p class="small">Take a flat, well-lit photo. Reading happens on your device and can make mistakes, so check the values.</p>
+        <input id="labelPhoto" type="file" accept="image/*" aria-label="Nutrition label photo">
+        <img id="labelPreview" class="preview hidden" alt="Nutrition label">
+        <button data-action="read-label">Read label</button>
+        <p class="small" id="ocrStatus" role="status"></p>
+        <form id="labelForm">
+          <label for="labName">Product name</label><input id="labName" maxlength="200">
+          <div class="four"><div><label for="labProtein">Protein g</label><input id="labProtein" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="labCarbs">Carbs g</label><input id="labCarbs" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="labFat">Fat g</label><input id="labFat" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="labFiber">Fiber g</label><input id="labFiber" type="number" min="0" step="any" inputmode="decimal"></div></div>
+          <label for="labBasis">Amount these refer to</label><input id="labBasis" maxlength="60" value="per serving">
+          <label for="labIngredients">Ingredients</label><textarea id="labIngredients" rows="3"></textarea>
+          <div class="row"><button type="submit">Save product</button><button type="button" class="secondary" data-action="label-journal">Add to journal</button></div>
+        </form>
+        <details><summary>Recognized text</summary><textarea id="labelText" rows="8" aria-label="Recognized text"></textarea><button class="secondary" data-action="copy-label">Copy text</button></details>
+      </div>
+      <div class="card span12"><h2>Saved products</h2><div id="productList"></div></div>
+      <div class="card span12"><h2>Reading a label</h2>
+        <p><b>Serving size</b> tells you the amount the numbers refer to. A package may hold more than one serving.</p>
+        <p><b>Protein</b> helps build and repair the body. <b>Carbohydrates</b> are a main source of fuel. <b>Fats</b> help you absorb some vitamins. <b>Fiber</b> supports digestion.</p>
+        <p><b>Ingredients</b> are listed from the most to the least by weight. No food is “good” or “bad” on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="settings">
+    <div class="grid">
+      <div class="card span6"><h2>Your profile</h2>
+        <p class="small">Signed in as <b id="profileEmail"></b></p>
+        <form id="profileForm"><label for="profileName">Display name</label><input id="profileName" maxlength="80"><label for="profileId">Your six-digit user ID</label><input id="profileId" readonly><button type="submit">Save name</button></form>
+        <h2>Reminders</h2>
+        <label class="check"><input type="checkbox" data-reminder="water"> Water check-in</label>
+        <label class="check"><input type="checkbox" data-reminder="stretch"> Stretch break</label>
+        <label class="check"><input type="checkbox" data-reminder="rest"> Rest and sleep routine</label>
+        <p class="small">Reminders appear on the Today screen while the app is open. Run does not send push notifications.</p>
+      </div>
+      <div class="card span6"><h2>Account</h2>
+        <form id="passwordForm"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="submit" class="secondary">Change password</button></form>
+        <form id="emailForm"><label for="newEmail">New email</label><input id="newEmail" type="email" autocomplete="email"><button type="submit" class="secondary">Change email</button></form>
+        <div class="row"><button class="secondary" data-action="sign-out">Sign out</button><button class="secondary" data-action="sign-out-clear">Sign out &amp; clear this device</button></div>
+      </div>
+      <div class="card span6"><h2>Backup</h2>
+        <p class="small">The JSON backup holds your entries, goals, check-ins and saved products. Photos are not included.</p>
+        <button data-action="export">Export backup</button>
+        <label for="importFile">Import a backup (merges with what you have)</label><input id="importFile" type="file" accept="application/json,.json">
+        <button class="secondary" data-action="import">Import backup</button>
+      </div>
+      <div class="card span6"><h2>Privacy</h2>
+        <p class="small">Database rules let only your account read your entries and photos. A copy is kept in this browser so the app opens quickly, so use “clear this device” on shared devices.</p>
+        <button class="danger" data-action="delete-data">Delete all my Run data</button>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer>Wellness is not a score. Rest, eat regularly, and move in ways you enjoy.</footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL='https://ykwispjdmmccqkspmjqv.supabase.co';
-const SUPABASE_KEY='sb_publishable_MWX2TtioqU1AsqRVy3oSkg_7W0aho1Y';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,cloudReady=false,cloudTimer=null;
-const KEY='run_wellness_v1';let db={profile:null,food:[],activities:[],water:{},checkins:{},goals:[],workoutGoals:[],photos:[],watch:[]};let scanner=null,stream=null;
-const $=id=>document.getElementById(id);const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const today=()=>localDate(new Date());const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v)db={...db,...v}}catch(e){}render();sb.auth.getSession().then(({data})=>handleSession(data.session))}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db));render();if(currentUser&&cloudReady){clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloud,500)}}
-function setAuthMessage(message){$('authMessage').textContent=message}
-async function signUp(){let email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('newName').value.trim()||'Run user';if(!email||password.length<8)return setAuthMessage('Enter a valid email and a password with at least 8 characters.');setAuthMessage('Creating your account…');let {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}});if(error)return setAuthMessage(error.message);if(data.session)await handleSession(data.session);else setAuthMessage('Account created. Check your email to confirm it, then return here and sign in.')}
-async function signIn(){let email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password)return setAuthMessage('Enter your email and password.');setAuthMessage('Signing in…');let {data,error}=await sb.auth.signInWithPassword({email,password});if(error)return setAuthMessage(error.message);await handleSession(data.session)}
-async function signOut(){cloudReady=false;await sb.auth.signOut();currentUser=null;$('userPill').textContent='NOT SIGNED IN';$('welcome').classList.remove('hidden');setAuthMessage('Signed out. Sign in again to sync your Run data.')}
-function mergeArray(a,b){let all=[...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])];let seen=new Set();return all.filter(x=>{let k=JSON.stringify(x);if(seen.has(k))return false;seen.add(k);return true})}
-async function handleSession(session){if(session?.user?.id&&session.user.id===currentUser?.id&&cloudReady)return;if(!session){currentUser=null;cloudReady=false;$('welcome').classList.remove('hidden');return}currentUser=session.user;$('welcome').classList.add('hidden');$('userPill').textContent='SYNCING · '+(currentUser.email||'ACCOUNT');$('syncMessage').textContent='Connecting to your private cloud account…';cloudReady=false;let previousOwner=localStorage.getItem(KEY+'_owner');let local=previousOwner&&previousOwner!==currentUser.id?{profile:null,food:[],activities:[],water:{},checkins:{},goals:[],photos:[],watch:[]}:{...db};if(previousOwner&&previousOwner!==currentUser.id)db={...local};try{let {data,error}=await sb.from('run_user_data').select('data').eq('user_id',currentUser.id).maybeSingle();if(error)throw error;if(data&&data.data){let cloud=data.data;db={...cloud,...local,food:mergeArray(cloud.food,local.food),activities:mergeArray(cloud.activities,local.activities),goals:mergeArray(cloud.goals,local.goals),photos:mergeArray(cloud.photos,local.photos),watch:mergeArray(cloud.watch,local.watch),water:{...(cloud.water||{}),...(local.water||{})},checkins:{...(cloud.checkins||{}),...(local.checkins||{})},profile:{...(cloud.profile||{}),name:cloud.profile?.name||local.profile?.name||currentUser.user_metadata?.display_name||currentUser.email.split('@')[0],id:cloud.profile?.id||local.profile?.id||String(Math.floor(100000+Math.random()*900000)),email:currentUser.email}}}else{db.profile={...(local.profile||{}),name:local.profile?.name||currentUser.user_metadata?.display_name||currentUser.email.split('@')[0],id:local.profile?.id||String(Math.floor(100000+Math.random()*900000)),email:currentUser.email}}cloudReady=true;localStorage.setItem(KEY,JSON.stringify(db));await saveCloud();localStorage.setItem(KEY+'_owner',currentUser.id);$('userPill').textContent='SYNCED · '+currentUser.email;$('syncMessage').textContent='Your Run data is synced to your account.';$('profileName').value=db.profile.name;$('profileId').value=db.profile.id;render()}catch(e){$('userPill').textContent='SYNC ERROR';$('syncMessage').textContent='Could not sync: '+(e.message||'Please try again.');setAuthMessage('Cloud sync failed. Check your connection and sign in again.')}}
-async function saveCloud(){if(!currentUser||!cloudReady)return;let {error}=await sb.from('run_user_data').upsert({user_id:currentUser.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){$('userPill').textContent='SYNC ERROR';$('syncMessage').textContent='Sync problem: '+error.message}else{$('userPill').textContent='SYNCED · '+currentUser.email;$('syncMessage').textContent='All changes are saved to your cloud account.'}}
-sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{if(session?.user?.id!==currentUser?.id)handleSession(session)},0)});
-function show(tab){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
-$('tabs').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)show(b.dataset.tab)});
-function addFood(){let name=$('foodName').value.trim();if(!name)return alert('Enter a meal or snack first.');db.food.unshift({name,type:$('foodType').value,details:$('foodDetails').value.trim(),notes:$('foodNotes').value,date:today()});$('foodName').value='';$('foodDetails').value='';$('foodNotes').value='';persist()}
-function addActivity(){let name=$('activityName').value.trim(),duration=Number($('activityDuration').value);if(!name||!duration||duration<1)return alert('Add an activity and a valid duration.');db.activities.unshift({name,duration,feel:$('activityFeel').value,notes:$('activityNotes').value,date:today()});$('activityName').value='';$('activityDuration').value='';$('activityNotes').value='';persist()}
-function addWater(){db.water[today()]=(db.water[today()]||0)+1;persist()}
-function saveCheckin(){db.checkins[today()]={energy:$('energy').value,mood:$('mood').value};$('checkinMsg').textContent='Check-in saved.';persist()}
-function addGoal(){let name=$('goalName').value.trim();if(!name)return;db.goals.push({name,days:Number($('goalDays').value),completed:[]});$('goalName').value='';persist()}
-function toggleGoal(i){let g=db.goals[i];g.completed=g.completed||[];let d=today();g.completed=g.completed.includes(d)?g.completed.filter(x=>x!==d):[...g.completed,d];persist()}
-function weekDates(){let now=new Date(),day=(now.getDay()+6)%7,start=new Date(now);start.setDate(now.getDate()-day);return Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return localDate(d)})}
-function goalProgress(g){let dates=weekDates(),done=(g.completed||[]).filter(d=>dates.includes(d)).length;return {done,percent:Math.min(100,Math.round(done/Math.max(1,Number(g.days)||1)*100)),today:(g.completed||[]).includes(today())}}
-function removeGoal(i){db.goals.splice(i,1);persist()}
-function addWorkoutGoal(){let name=$('workoutGoalName').value.trim();if(!name)return alert('Enter an activity or skill first.');db.workoutGoals=db.workoutGoals||[];db.workoutGoals.push({name,days:Number($('workoutGoalDays').value),completed:[]});$('workoutGoalName').value='';persist()}
-function toggleWorkoutGoal(i){let g=db.workoutGoals[i];g.completed=g.completed||[];let d=today();g.completed=g.completed.includes(d)?g.completed.filter(x=>x!==d):[...g.completed,d];persist()}
-function removeWorkoutGoal(i){db.workoutGoals.splice(i,1);persist()}
-function saveProfile(){db.profile.name=$('profileName').value.trim()||'My profile';persist();alert('Profile saved.')}
-function render(){let f=db.food.filter(x=>x.date===today()),a=db.activities.filter(x=>x.date===today());$('homeWorkoutGoals').innerHTML=(db.workoutGoals||[]).map(g=>{let p=goalProgress(g);return '<div class="entry"><b>'+esc(g.name)+'</b><div class="small">'+p.done+' of '+g.days+' planned days this week</div><div class="progress"><i style="width:'+p.percent+'%"></i></div></div>'}).join('')||'No workout goals yet. Add a flexible goal in the Goals tab.';$('mealCount').textContent=f.length;$('moveCount').textContent=a.length;$('waterCount').textContent=db.water[today()]||0;$('sleepCount').textContent=db.checkins[today()]?.sleep||'—';$('recentFood').innerHTML=f.slice(0,4).map(x=>'<div class="entry"><b>'+esc(x.name)+'</b><span class="small">'+esc(x.type)+' · '+dateLabel(x.date)+'</span></div>').join('')||'Nothing logged yet.';$('recentMove').innerHTML=a.slice(0,4).map(x=>'<div class="entry"><b>'+esc(x.name)+'</b><span class="small">'+x.duration+' min · '+esc(x.feel)+'</span></div>').join('')||'No activities yet.';$('foodList').innerHTML=db.food.map(x=>'<div class="entry"><b>'+esc(x.name)+'</b><span class="small">'+esc(x.type)+' · '+dateLabel(x.date)+'</span><div class="small">'+esc(x.notes||'')+'</div></div>').join('')||'<span class="muted">No meals saved yet.</span>';$('moveList').innerHTML=db.activities.map(x=>'<div class="entry"><b>'+esc(x.name)+'</b><span class="small">'+x.duration+' min · '+esc(x.feel)+' · '+dateLabel(x.date)+'</span><div class="small">'+esc(x.notes||'')+'</div></div>').join('')||'<span class="muted">No activities saved yet.</span>';$('goalList').innerHTML=db.goals.map((g,i)=>{let p=goalProgress(g);return '<div class="entry"><b>'+esc(g.name)+'</b><div class="small">'+p.done+' of '+g.days+' days this week</div><div class="progress"><i style="width:'+p.percent+'%"></i></div><div class="row"><button class="'+(p.today?'secondary':'')+'" onclick="toggleGoal('+i+')">'+(p.today?'✓ Done today · Undo':'＋ Mark done today')+'</button><button class="secondary" onclick="removeGoal('+i+')" style="flex:0 0 auto">Remove</button></div></div>'}).join('')||'No habit goals yet.';$('workoutGoalList').innerHTML=(db.workoutGoals||[]).map((g,i)=>{let p=goalProgress(g);return '<div class="entry"><b>'+esc(g.name)+'</b><div class="small">'+p.done+' of '+g.days+' days this week · take rest when needed</div><div class="progress"><i style="width:'+p.percent+'%"></i></div><div class="row"><button class="'+(p.today?'secondary':'')+'" onclick="toggleWorkoutGoal('+i+')">'+(p.today?'✓ Done today · Undo':'＋ Mark activity done')+'</button><button class="secondary" onclick="removeWorkoutGoal('+i+')" style="flex:0 0 auto">Remove</button></div></div>'}).join('')||'<span class="muted">No workout goals yet.</span>'}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function preview(input,img){$(input).addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);$(img).src=u;$(img).classList.remove('hidden')})}
-preview('mealPhoto','mealPreview');preview('watchPhoto','watchPreview');preview('labelPhoto','labelPreview');
-function savePhotoNote(){let desc=$('photoDesc').value.trim();if(!desc)return alert('Add a short description.');db.photos.unshift({desc,date:today()});db.food.unshift({name:'Meal photo: '+desc,type:'Photo note',notes:'Photo is not stored in the backup.',date:today()});persist();alert('Photo note added to your journal.')}
-function saveWatch(){let text=$('watchText').value.trim();if(!text)return alert('Enter the workout details you want to save.');db.watch.unshift({text,date:today()});db.activities.unshift({name:'Apple Watch summary',duration:0,feel:'Imported summary',notes:text,date:today()});$('watchStatus').textContent='Summary saved. Review the details in your workout history.';persist()}
-async function startScanner(){if(!window.ZXing){$('scanStatus').textContent='Scanner library did not load. Enter the barcode manually.';return}try{scanner=new ZXing.BrowserMultiFormatReader();$('scannerVideo').classList.remove('hidden');$('scanStatus').textContent='Point your camera at the barcode…';await scanner.decodeFromVideoDevice(undefined,'scannerVideo',(result,err)=>{if(result){$('barcodeInput').value=result.getText();stopScanner();lookupBarcode()}})}catch(e){$('scanStatus').textContent='Could not start camera: '+e.message}}
-function stopScanner(){if(scanner){scanner.reset();scanner=null}$('scannerVideo').classList.add('hidden')}
-async function lookupBarcode(){let code=$('barcodeInput').value.trim();if(!/^\d{8,14}$/.test(code))return alert('Enter a valid barcode number.');$('productResult').textContent='Looking up product…';try{let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');let j=await r.json();if(!j.product)throw Error('Product not found.');let p=j.product,n=p.nutriments||{};$('productResult').innerHTML='<div class="notice"><b>'+esc(p.product_name||'Unnamed product')+'</b><br>'+esc(p.brands||'')+'<br><br><b>Ingredients:</b><br>'+esc(p.ingredients_text||'Not listed')+'<br><br><b>Nutrition information (per 100 g/ml):</b><br>Protein: '+esc(n.proteins_100g??'—')+' g · Carbohydrate: '+esc(n.carbohydrates_100g??'—')+' g · Fat: '+esc(n.fat_100g??'—')+' g · Fiber: '+esc(n.fiber_100g??'—')+' g</div><button onclick="useProduct(\''+esc(p.product_name||'Scanned product').replace(/'/g,'')+'\')" class="secondary">Add product name to food journal</button>'}catch(e){$('productResult').textContent=e.message}}
-function useProduct(name){$('foodName').value=name;$('foodType').value='Snack';show('food')}
-async function readWatch(){let f=$('watchPhoto').files[0];if(!f)return alert('Choose a watch screenshot first.');if(!window.Tesseract)return alert('Text recognition library did not load.');$('watchStatus').textContent='Reading screenshot…';try{let r=await Tesseract.recognize(f,'eng');$('watchText').value=r.data.text;$('watchStatus').textContent='Text recognized. Review it and tap Save watch summary.'}catch(e){$('watchStatus').textContent='Could not read screenshot: '+e.message}}
-async function readLabel(){let f=$('labelPhoto').files[0];if(!f)return alert('Choose a label photo first.');if(!window.Tesseract){$('ocrStatus').textContent='Text recognition library did not load.';return}$('ocrStatus').textContent='Reading label… keep this page open.';try{let r=await Tesseract.recognize(f,'eng',{logger:m=>{if(m.status)$('ocrStatus').textContent=m.status+' '+Math.round((m.progress||0)*100)+'%'}});$('labelText').value=r.data.text;$('ocrStatus').textContent='Done. Please check the recognized text against the package.'}catch(e){$('ocrStatus').textContent='Could not read the image: '+e.message}}
-function copyLabel(){navigator.clipboard?.writeText($('labelText').value).then(()=>alert('Copied.')).catch(()=>alert('Select and copy the text manually.'))}
-function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='run-wellness-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(){let f=$('importFile').files[0];if(!f)return alert('Choose a backup file.');let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.profile)throw Error();db={...db,...d};persist();alert('Backup imported.')}catch(e){alert('That file does not look like a Run backup.')}};r.readAsText(f)}
-async function clearData(){if(confirm('Sign out and clear the local Run copy from this device? Your synced cloud data will remain in your account.')){await sb.auth.signOut();currentUser=null;cloudReady=false;localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_owner');location.reload()}}
-load();
-</script>
-</body></html>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
